@@ -1,3 +1,4 @@
+<!--
 <!DOCTYPE html>
 <html>
 
@@ -60,6 +61,109 @@
     <td id="q4">Q4</td>
 </tr>
 </table>
+
+</body>
+</html>
+-->
+
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="refresh" content="2">
+    <title>Evaluación 4.2 - DitherMod</title>
+    <style>
+        body {
+            background-color: #1e1e1e;
+            color: #e0e0e0;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding-top: 30px;
+        }
+        
+        /* Requerimientos Funcionales de Texto */
+        #titulo-actividad { color: #d7ba7d; }
+        #nombre-alumno { color: #9cdcfe; font-weight: normal; }
+        #explicacion { max-width: 600px; margin: 0 auto 30px auto; color: #b0b0b0; line-height: 1.5; }
+        
+        #contenedor-matriz {
+            display: inline-block;
+            background-color: #2d2d30;
+            padding: 20px;
+            border-radius: 15px;
+            border: 1px solid #444;
+            box-shadow: 10px 10px 20px rgba(0,0,0,0.5);
+        }
+        #tabla { border-collapse: collapse; margin: 0 auto; }
+        
+        /* Estructura de celdas usando EXCLUSIVAMENTE IDs */
+        #c11, #c12, #c13, #c14,
+        #c21, #c22, #c23, #c24,
+        #c31, #c32, #c33, #c34,
+        #c41, #c42, #c43, #c44 {
+            width: 70px;
+            height: 70px;
+            border: 1px solid #444;
+            border-radius: 6px;
+            text-align: center;
+            vertical-align: middle;
+            color: transparent; 
+        }
+
+        /* Lógica Jinja sin JavaScript: División en cuadrantes y sectores */
+        #c11 { background-color: {% if ejeX < -5 and ejeY > 5 %} #d7ba7d {% else %} #1e1e1e {% endif %}; }
+        #c12 { background-color: {% if ejeX >= -5 and ejeX < 0 and ejeY > 5 %} #d7ba7d {% else %} #1e1e1e {% endif %}; }
+        #c13 { background-color: {% if ejeX >= 0 and ejeX < 5 and ejeY > 5 %} #d7ba7d {% else %} #1e1e1e {% endif %}; }
+        #c14 { background-color: {% if ejeX >= 5 and ejeY > 5 %} #d7ba7d {% else %} #1e1e1e {% endif %}; }
+
+        #c21 { background-color: {% if ejeX < -5 and ejeY >= 0 and ejeY <= 5 %} #d7ba7d {% else %} #1e1e1e {% endif %}; }
+        #c22 { background-color: {% if ejeX >= -5 and ejeX < 0 and ejeY >= 0 and ejeY <= 5 %} #d7ba7d {% else %} #1e1e1e {% endif %}; }
+        #c23 { background-color: {% if ejeX >= 0 and ejeX < 5 and ejeY >= 0 and ejeY <= 5 %} #d7ba7d {% else %} #1e1e1e {% endif %}; }
+        #c24 { background-color: {% if ejeX >= 5 and ejeY >= 0 and ejeY <= 5 %} #d7ba7d {% else %} #1e1e1e {% endif %}; }
+
+        #c31 { background-color: {% if ejeX < -5 and ejeY >= -5 and ejeY < 0 %} #d7ba7d {% else %} #1e1e1e {% endif %}; }
+        #c32 { background-color: {% if ejeX >= -5 and ejeX < 0 and ejeY >= -5 and ejeY < 0 %} #d7ba7d {% else %} #1e1e1e {% endif %}; }
+        #c33 { background-color: {% if ejeX >= 0 and ejeX < 5 and ejeY >= -5 and ejeY < 0 %} #d7ba7d {% else %} #1e1e1e {% endif %}; }
+        #c34 { background-color: {% if ejeX >= 5 and ejeY >= -5 and ejeY < 0 %} #d7ba7d {% else %} #1e1e1e {% endif %}; }
+
+        #c41 { background-color: {% if ejeX < -5 and ejeY < -5 %} #d7ba7d {% else %} #1e1e1e {% endif %}; }
+        #c42 { background-color: {% if ejeX >= -5 and ejeX < 0 and ejeY < -5 %} #d7ba7d {% else %} #1e1e1e {% endif %}; }
+        #c43 { background-color: {% if ejeX >= 0 and ejeX < 5 and ejeY < -5 %} #d7ba7d {% else %} #1e1e1e {% endif %}; }
+        #c44 { background-color: {% if ejeX >= 5 and ejeY < -5 %} #d7ba7d {% else %} #1e1e1e {% endif %}; }
+
+        #datos-raw { margin-top: 20px; font-size: 18px; color: #9cdcfe; font-weight: bold;}
+    </style>
+</head>
+<body>
+
+    <h1 id="titulo-actividad">Visualización Dinámica de Datos X-Y</h1>
+    <h2 id="nombre-alumno">Cortés (DitherMod)</h2>
+    <p id="explicacion">
+        Panel de monitoreo IoT. Los datos físicos del dispositivo móvil son recibidos por el servidor TCP. 
+        El backend procesa las coordenadas y Jinja evalúa las condiciones lógicas para encender el sector 
+        correspondiente dentro de esta matriz de 4x4.
+    </p>
+
+    <div id="contenedor-matriz">
+        <table id="tabla">
+            <tr id="fila1">
+                <td id="c11">1</td><td id="c12">2</td><td id="c13">3</td><td id="c14">4</td>
+            </tr>
+            <tr id="fila2">
+                <td id="c21">5</td><td id="c22">6</td><td id="c23">7</td><td id="c24">8</td>
+            </tr>
+            <tr id="fila3">
+                <td id="c31">9</td><td id="c32">10</td><td id="c33">11</td><td id="c34">12</td>
+            </tr>
+            <tr id="fila4">
+                <td id="c41">13</td><td id="c42">14</td><td id="c43">15</td><td id="c44">16</td>
+            </tr>
+        </table>
+        <div id="datos-raw">
+            X: {{ ejeX }} | Y: {{ ejeY }}
+        </div>
+    </div>
 
 </body>
 </html>
