@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="refresh" content="2">
+    <title>Vista 3 - DitherMod</title>
+    <style>
+        body { background-color: #1e1e1e; color: #e0e0e0; font-family: Arial, sans-serif; text-align: center; padding-top: 30px; }
+        #titulo-actividad { color: #d7ba7d; }
+        #nombre-alumno { color: #9cdcfe; font-weight: normal; }
+        
+        #menu-nav { margin: 20px 0; padding: 15px; background-color: #252526; border-radius: 8px; border: 1px solid #444; }
+        #btn-v1, #btn-v2, #btn-v3 { color: #d7ba7d; text-decoration: none; padding: 10px 20px; font-weight: bold; border: 1px solid #d7ba7d; border-radius: 5px; margin: 0 10px; }
+        #btn-v3 { background-color: #3e3e42; color: #9cdcfe; border-color: #9cdcfe; } 
+
+        /* Panel de Alerta Dinámico */
+        #panel-alerta { 
+            display: inline-block; 
+            padding: 40px; 
+            border-radius: 50%; 
+            width: 200px; 
+            height: 200px; 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: center; 
+            align-items: center; 
+            margin: 0 auto;
+            border: 4px solid #444;
+            box-shadow: 0 0 30px rgba(0,0,0,0.8);
+            background-color: {% if ejeX > 0 and ejeY > 0 %} #4caf50 /* Verde Q1 */
+                              {% elif ejeX < 0 and ejeY > 0 %} #2196f3 /* Azul Q2 */
+                              {% elif ejeX < 0 and ejeY < 0 %} #f44336 /* Rojo Q3 */
+                              {% else %} #ff9800 /* Naranja Q4 */
+                              {% endif %};
+        }
+        #texto-cuadrante { font-size: 28px; font-weight: bold; color: #1e1e1e; margin-bottom: 10px; }
+        #texto-coords { font-size: 16px; color: #1e1e1e; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <h1 id="titulo-actividad">Monitor de Cuadrantes Críticos</h1>
+    <h2 id="nombre-alumno">Cortés</h2>
+
+    <div id="menu-nav">
+        <a id="btn-v1" href="/">Matriz Principal</a>
+        <a id="btn-v2" href="/vista-dos">Vista 2: Barras</a>
+        <a id="btn-v3" href="/vista-tres">Vista 3: Alertas</a>
+    </div>
+
+    <div id="panel-alerta">
+        <div id="texto-cuadrante">
+            {% if ejeX > 0 and ejeY > 0 %} Q1 ACTIVO
+            {% elif ejeX < 0 and ejeY > 0 %} Q2 ACTIVO
+            {% elif ejeX < 0 and ejeY < 0 %} Q3 ACTIVO
+            {% else %} Q4 ACTIVO
+            {% endif %}
+        </div>
+        <div id="texto-coords">X: {{ ejeX }} | Y: {{ ejeY }}</div>
+    </div>
+
+</body>
+</html>

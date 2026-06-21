@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="refresh" content="2">
+    <title>Vista 2 - DitherMod</title>
+    <style>
+        body { background-color: #1e1e1e; color: #e0e0e0; font-family: Arial, sans-serif; text-align: center; padding-top: 30px; }
+        #titulo-actividad { color: #d7ba7d; }
+        #nombre-alumno { color: #9cdcfe; font-weight: normal; }
+        
+        #menu-nav { margin: 20px 0; padding: 15px; background-color: #252526; border-radius: 8px; border: 1px solid #444; }
+        #btn-v1, #btn-v2, #btn-v3 { color: #d7ba7d; text-decoration: none; padding: 10px 20px; font-weight: bold; border: 1px solid #d7ba7d; border-radius: 5px; margin: 0 10px; }
+        #btn-v2 { background-color: #3e3e42; color: #9cdcfe; border-color: #9cdcfe; } 
+
+        #panel-barras { display: inline-block; background-color: #2d2d30; padding: 30px; border-radius: 15px; border: 1px solid #444; width: 400px; text-align: left; }
+        #etiqueta-x, #etiqueta-y { font-size: 18px; margin-bottom: 5px; color: #d7ba7d; }
+        
+        #fondo-barra-x, #fondo-barra-y { width: 100%; background-color: #1e1e1e; border: 1px solid #444; height: 30px; border-radius: 5px; margin-bottom: 20px; position: relative; }
+        
+        /* Lógica Jinja para calcular el porcentaje de la barra (Asumiendo max 10, multiplicamos por 10 para llegar a 100%) */
+        #nivel-x { height: 100%; border-radius: 4px; background-color: {% if ejeX < 0 %} #f44747 {% else %} #9cdcfe {% endif %}; width: {% if ejeX < 0 %}{{ ejeX * -10 }}{% else %}{{ ejeX * 10 }}{% endif %}%; }
+        #nivel-y { height: 100%; border-radius: 4px; background-color: {% if ejeY < 0 %} #f44747 {% else %} #9cdcfe {% endif %}; width: {% if ejeY < 0 %}{{ ejeY * -10 }}{% else %}{{ ejeY * 10 }}{% endif %}%; }
+    </style>
+</head>
+<body>
+
+    <h1 id="titulo-actividad">Telemetría de Barras Dinámicas</h1>
+    <h2 id="nombre-alumno">Cortés</h2>
+
+    <div id="menu-nav">
+        <a id="btn-v1" href="/">Matriz Principal</a>
+        <a id="btn-v2" href="/vista-dos">Vista 2: Barras</a>
+        <a id="btn-v3" href="/vista-tres">Vista 3: Alertas</a>
+    </div>
+
+    <div id="panel-barras">
+        <div id="etiqueta-x">Eje X [{{ ejeX }}]</div>
+        <div id="fondo-barra-x">
+            <div id="nivel-x"></div>
+        </div>
+
+        <div id="etiqueta-y">Eje Y [{{ ejeY }}]</div>
+        <div id="fondo-barra-y">
+            <div id="nivel-y"></div>
+        </div>
+    </div>
+
+</body>
+</html>

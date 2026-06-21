@@ -133,6 +133,11 @@
         #c44 { background-color: {% if ejeX >= 5 and ejeY < -5 %} #d7ba7d {% else %} #1e1e1e {% endif %}; }
 
         #datos-raw { margin-top: 20px; font-size: 18px; color: #9cdcfe; font-weight: bold;}
+		
+		/* Menú de Navegación */
+        #menu-nav { margin: 20px 0; padding: 15px; background-color: #252526; border-radius: 8px; border: 1px solid #444; }
+        #btn-v1, #btn-v2, #btn-v3 { color: #d7ba7d; text-decoration: none; padding: 10px 20px; font-weight: bold; border: 1px solid #d7ba7d; border-radius: 5px; margin: 0 10px; }
+        #btn-v1 { background-color: #3e3e42; color: #9cdcfe; border-color: #9cdcfe; } /* Botón Activo */
     </style>
 </head>
 <body>
@@ -143,6 +148,12 @@
         Panel de monitoreo IoT. Los datos físicos del dispositivo móvil son recibidos por el servidor TCP. 
         El backend procesa las coordenadas y Jinja evalúa las condiciones lógicas para encender el sector 
         correspondiente dentro de esta matriz de 4x4.
+   
+   <div id="menu-nav"> 
+        <a id="btn-v1" href="/">Matriz Principal</a>
+        <a id="btn-v2" href="/vista-dos">Vista 2: Barras</a>
+        <a id="btn-v3" href="/vista-tres">Vista 3: Alertas</a>
+    </div>
     </p>
 
     <div id="contenedor-matriz">
